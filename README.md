@@ -16,6 +16,9 @@
 | `scripts/images.mjs` | 把 `static/photo.jpg` 生成 AVIF / WebP / JPEG 三种格式、三种尺寸 | 换照片时运行 |
 | `src/site.css` | 样式（颜色、字体、布局） | 一般不用改 |
 | `src/site.js` | 动画和交互 | 一般不用改 |
+| `src/logo3d/` | 首页照片右上角的 3D 玻璃 Logo（源码） | 改完要重新打包，见下面「3D Logo」 |
+| `static/logo3d/` | 3D Logo 打包结果（含 three.js），由 `npm run logo3d` 生成，**要提交** | 不要手改 |
+| `static/zy-logo.glb`、`static/zy-logo-poster.webp` | 3D 模型和加载前显示的静态图 | 换模型时替换 |
 | `build.mjs` | 构建脚本：生成 `dist/` | 一般不用改 |
 | `serve.mjs` | 本地预览服务器 | 不用改 |
 | `.github/workflows/pages.yml` | 自动构建和发布 | 不用改 |
@@ -58,6 +61,26 @@ node build.mjs
 - 首页 “Selected work” 卡片上的一句话来自 `summary`；Journey 里的 “查看项目详情” 链接来自 `content.js` 的 `case` 字段。
 - 配图是自绘 SVG，图上的文字写在 `cases.js` 的 `figure` 里。
 - 案例照片放在 `static/work/`，只用可免费商用、看不出品牌和车型的图库照片，页面上标注“示意图片”和作者，并记录到 `CREDITS.md`。
+
+## 3D Logo
+
+首页照片右上角的玻璃 Logo。页面先显示静态图 `zy-logo-poster.webp`，空闲时再加载 3D，画好第一帧后淡入替换。
+
+- 以下情况一直只显示静态图、不下载 three.js：系统开了「减少动态效果」、省流量模式或 2G、低配设备、不支持 WebGL 2。
+- 电脑：跟随鼠标倾斜，悬停时整圈翻转；手机：跟随陀螺仪倾斜（iOS 第一次点 Logo 时会请求权限），点击翻转。
+- 车灯彩蛋打开时，青色圆点会在变暗的页面上发光。
+- three.js 打包在 `static/logo3d/` 里，从本站提供，不经过任何 CDN。
+
+改了 `src/logo3d/` 里的代码之后：
+
+```bash
+npm install          # 第一次需要（three 和 esbuild）
+npm run logo3d       # 重新生成 static/logo3d/，然后一起提交
+```
+
+`npm run build` / `npm run preview` 和 GitHub Actions 都不需要安装任何依赖，直接用已提交的 `static/logo3d/`。
+
+模型源文件是 Blender 文件 `zy_logo_3d.blend`（不在仓库里）。导出 GLB 后用 gltfpack 压缩：`gltfpack -i 导出.glb -o static/zy-logo.glb -cc -kn -vp 12 -vn 8`。
 
 ## 更换肖像照片
 

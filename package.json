@@ -2,13 +2,16 @@
   "name": "zhihaoyang.com",
   "private": true,
   "type": "module",
-  "description": "Personal website of Zhihao Yang – static build; sharp is only needed to regenerate images",
+  "description": "Personal website of Zhihao Yang – static build; sharp is only needed to regenerate images, three/esbuild only to rebundle the 3D logo",
   "scripts": {
     "build": "node build.mjs",
     "preview": "node build.mjs --drafts && node serve.mjs",
-    "images": "node scripts/images.mjs"
+    "images": "node scripts/images.mjs",
+    "logo3d": "node scripts/logo3d.mjs"
   },
   "devDependencies": {
-    "sharp": "^0.35.5"
+    "esbuild": "0.24.0",
+    "sharp": "^0.35.5",
+    "three": "0.160.0"
   }
 }

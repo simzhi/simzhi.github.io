@@ -57,7 +57,13 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src/site.css'), path.join(OUT, 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src/site.js'), path.join(OUT, 'site.js'));
-const V = { css: hash(path.join(ROOT, 'src/site.css')), js: hash(path.join(ROOT, 'src/site.js')) };
+const V = {
+  css: hash(path.join(ROOT, 'src/site.css')), js: hash(path.join(ROOT, 'src/site.js')),
+  /* 3D Logo（打包结果在 static/logo3d/，见 scripts/logo3d.mjs） */
+  logo3d: hash(path.join(ROOT, 'static/logo3d/logo3d.js')),
+  model: hash(path.join(ROOT, 'static/zy-logo.glb')),
+  poster: hash(path.join(ROOT, 'static/zy-logo-poster.webp'))
+};
 
 /* 简历：只有 cv/cv-<语言>.pdf 存在时才显示下载按钮 */
 const CV = {};
@@ -184,6 +190,7 @@ function hero(l) {
           <img src="/img/portrait-700.jpg" srcset="/img/portrait-400.jpg 400w, /img/portrait-700.jpg 700w, /img/portrait-1000.jpg 1000w" sizes="(max-width: 820px) min(290px, 74vw), 350px" alt="${esc(uiPlain(l, 'name.short'))}" width="1000" height="1250" fetchpriority="high">
         </picture></div></div>
         <div class="badge"><svg class="badge-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>${ui(l, 'hero.badge')}</div>
+        <div class="logo3d" id="logo3d" aria-hidden="true" data-model="/zy-logo.glb?v=${V.model}"><img src="/zy-logo-poster.webp?v=${V.poster}" alt="" width="150" height="150" decoding="async"></div>
       </div>
     </div>
   </header>`;
@@ -369,6 +376,7 @@ ${refractFilter}
 <div class="lang-hint" id="langHint" role="status" hidden></div>
 <script>window.PAGE=${json(data)};</script>
 <script src="/site.js?v=${V.js}" defer></script>
+<script type="module" src="/logo3d/logo3d.js?v=${V.logo3d}"></script>
 </body>
 </html>
 `;
